@@ -98,6 +98,14 @@ function s:ApplyStyle()
 
     " trouble
     hi! link TroubleLspFilename @namespace
+
+    " gitsigns
+    " Strip background colors from its sign highlights that don't match SignColumn
+    for kind in ['Add', 'Change', 'Delete', 'Changedelete', 'Topdelete', 'Untracked']
+        let l:name = 'GitSigns' .. kind
+        let l:fg = synIDattr(synIDtrans(hlID(l:name)), 'fg', 'gui')
+        execute 'hi ' .. l:name .. ' guibg=NONE' .. (empty(l:fg) ? '' : ' guifg=' .. l:fg)
+    endfor
 endfun
 
 function! s:ScalaSyntaxFixes()

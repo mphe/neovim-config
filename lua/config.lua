@@ -102,7 +102,9 @@ require("neo-tree").setup({
         window = {
             mappings = {
                 ["/"] = "noop",
+                ["z"] = "noop",
                 ["H"] = "noop",
+                ["o"] = "open",
                 -- Open file without losing focus
                 ["go"] = function(state)
                     state.commands["open"](state)
@@ -263,6 +265,7 @@ require("plugins.trouble")
 utils.setup_plugin("guess-indent", {
     auto_cmd = true,
 })
+
 utils.setup_plugin("windows", {
     animation = {
         enable = false
@@ -515,5 +518,17 @@ if utils.setup_plugin("disenchant", {
 then
     vim.api.nvim_create_user_command("Disassemble", "lua require('disenchant').disenchant()", {})
 end
+
+utils.setup_plugin("gitsigns", {
+    signs = {
+        add          = { text = '│' },
+        change       = { text = '│' },
+    },
+    signs_staged = {
+        add          = { text = '│' },
+        change       = { text = '│' },
+    },
+    -- update_debounce = 100,
+})
 
 

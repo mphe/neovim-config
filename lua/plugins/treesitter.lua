@@ -1,5 +1,15 @@
 local use_treesitter_fold = false
-local use_treesitter_indent = false
+local use_treesitter_indent = {
+    cpp = true,
+}
+local use_treesitter_highlight = {
+    markdown = true,
+    markdown_inline = true,
+    vimdoc = true,
+    ["copilot-chat"] = true,
+    qml = true,
+    yaml = true,
+}
 
 vim.api.nvim_create_autocmd('FileType', {
     pattern = {
@@ -9,10 +19,16 @@ vim.api.nvim_create_autocmd('FileType', {
         "copilot-chat",
         "qml",
         "yaml",
+        "cpp",
     },
     callback = function(ev)
         -- syntax highlighting, provided by Neovim
-        vim.treesitter.start()
+        if use_treesitter_highlight[ev.match] then
+            vim.treesitter.start()
+
+            -- Keep normal syntax highlighting because sometimes they complement each other
+            vim.bo[ev.buf].syntax = 'ON'
+        end
 
         -- folds, provided by Neovim
         if use_treesitter_fold then
@@ -21,11 +37,8 @@ vim.api.nvim_create_autocmd('FileType', {
         end
 
         -- indentation, provided by nvim-treesitter
-        if use_treesitter_indent then
-            vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        if use_treesitter_indent[ev.match] then
+            vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
         end
-
-        -- Keep normal syntax highlighting because sometimes they complement each other
-        vim.bo[ev.buf].syntax = 'ON'
     end,
 })

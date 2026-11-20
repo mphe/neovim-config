@@ -99,7 +99,11 @@ Plug 'stevearc/overseer.nvim'
 Plug 'tommcdo/vim-exchange'
 Plug 'NMAC427/guess-indent.nvim'
 Plug 'Raimondi/delimitMate'
-Plug 'airblade/vim-gitgutter'
+
+" Alternative to gitgutter, faster and works correctly with autocrlf false on Windows
+Plug 'lewis6991/gitsigns.nvim'
+" Plug 'airblade/vim-gitgutter'
+
 Plug 'jeetsukumaran/vim-buffergator', { 'on': 'BuffergatorOpen' }
 Plug 'majutsushi/tagbar', { 'on': 'TagbarOpen' }
 Plug 'SirVer/ultisnips'
