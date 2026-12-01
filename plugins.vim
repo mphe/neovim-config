@@ -96,6 +96,7 @@ Plug 'folke/trouble.nvim'
 Plug 'folke/snacks.nvim'
 Plug 'folke/paint.nvim'  " Easy custom highlight patterns
 Plug 'stevearc/overseer.nvim'
+Plug 'stevearc/conform.nvim'
 Plug 'tommcdo/vim-exchange'
 Plug 'NMAC427/guess-indent.nvim'
 Plug 'Raimondi/delimitMate'
